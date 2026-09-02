@@ -1,0 +1,5 @@
+lex.yy.c
+*.tab.c
+*.tab.h
+AT3/exercicio1-calc/calc
+AT3/exercicio2-decl/decl
