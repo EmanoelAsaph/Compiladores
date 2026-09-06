@@ -52,7 +52,7 @@ elementos:
 %%
 
 void yyerror(const char *s) {
-    /* silencioso: quem decide OK/ERRO é o main, pelo retorno de yyparse */
+    
 }
 
 int main(int argc, char *argv[]) {

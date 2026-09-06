@@ -4,7 +4,7 @@
 
 %%
 
-[ \t\r\n]+              ; /* espaços, tabs e quebras de linha: ignorados */
+[ \t\r\n]+              ; 
 
 "true"                  { return T_TRUE; }
 "false"                 { return T_FALSE; }
