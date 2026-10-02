@@ -17,31 +17,25 @@ void erro(const char* msg) {
 
 %%
 
-[ \t\r]+             { /* ignora espacos */ }
+[ \t\r]+             { }
 \n                   { linha++; }
 
-    /* Comentarios */
-#coment.*            { /* comentario de linha */ }
+#coment.*            { }
 
 "{\-\-\-"            { BEGIN(COMENT_BLOCO); }
 <COMENT_BLOCO>"---\}" { BEGIN(INITIAL); }
 <COMENT_BLOCO>\n     { linha++; }
-<COMENT_BLOCO>.      { /* conteudo do bloco */ }
+<COMENT_BLOCO>.      { }
 <COMENT_BLOCO><<EOF>> { erro("comentario_sem_fechamento"); BEGIN(INITIAL); }
 
-    /* Palavras Reservadas */
 "inicio"|"fim"|"inteiro"|"real"|"texto"|"booleano"|"se"|"faz"|"senao"|"repita_enquanto"|"para"|"de"|"ate"|"faca"|"leia"|"mostre"|"sim"|"nao"|"retorne"|"funcao" { token("KEYWORD", yytext); }
 
-    /* Operadores Relacionais */
 "=="|"!="|"<="|">="|"<"|">" { token("REL_OP", yytext); }
 
-    /* Operadores Logicos */
 "&&"|"||"|"!"        { token("LOGIC_OP", yytext); }
 
-    /* Operadores Aritmeticos */
 "+"|"-"|"*"|"/"|"%"  { token("ARITH_OP", yytext); }
 
-    /* Atribuicao e Delimitadores */
 "="                  { token("ASSIGN", yytext); }
 "$"                  { token("DOLLAR", yytext); }
 ";"                  { token("SEMICOLON", yytext); }
@@ -52,16 +46,13 @@ void erro(const char* msg) {
 "{"                  { token("LBRACE", yytext); }
 "}"                  { token("RBRACE", yytext); }
 
-    /* Numeros e Identificadores */
 [0-9]+,[0-9]+        { token("REAL", yytext); }
 [0-9]+               { token("INTEGER", yytext); }
 [a-zA-Z_][a-zA-Z0-9_]* { token("IDENTIFIER", yytext); }
 
-    /* Strings com aspas simples */
 '[^'\n]*'            { token("STRING", yytext); }
 '[^'\n]*$            { erro("string_nao_terminada"); }
 
-    /* Erro lexico generico */
 .                    { erro(yytext); }
 
 %%

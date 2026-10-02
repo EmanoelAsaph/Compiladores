@@ -12,10 +12,10 @@ void imprimir(const char* tipo, const char* lexema) {
 
 %%
 
-[ \t\r]+             { /* ignora espacos e tabulacoes */ }
+[ \t\r]+             { }
 \n                   { linha++; }
 
-"//".*               { /* ignora comentarios de linha */ }
+"//".*               { }
 
 "int"|"float"|"char"|"return"|"if"|"else"|"while"|"for" { imprimir("KEYWORD", yytext); }
 
@@ -38,7 +38,7 @@ int main(int argc, char **argv) {
     if (argc > 1) {
         FILE *fp = fopen(argv[1], "r");
         if (!fp) {
-            perror("Erro ao abrir ficheiro");
+            perror("Erro ao abrir arquivo");
             return 1;
         }
         yyin = fp;
