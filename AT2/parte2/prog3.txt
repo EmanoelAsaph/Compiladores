@@ -1,0 +1,8 @@
+inicio
+inteiro i$
+i = 1$
+repita_enquanto (i <= 5) {
+    mostre(i)$
+    i = i + 1$
+}
+fim

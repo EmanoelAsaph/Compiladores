@@ -1,0 +1,9 @@
+inicio
+#coment declaracao de variaveis
+texto nome$
+booleano ativo$
+nome = 'MiniLang'$
+ativo = sim$
+{--- isto e um
+    comentario de bloco ---}
+fim

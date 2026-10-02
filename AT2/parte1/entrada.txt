@@ -1,0 +1,8 @@
+int main() {
+    int idade = 25;
+    float nota = 9.5;
+    if (idade >= 18) {
+        return 1;
+    }
+    return 0;
+}

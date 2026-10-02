@@ -1,0 +1,7 @@
+inicio
+#coment comentario de linha
+{--- comentario de bloco ---}
+se [1 == 1] faz {
+    mostre('ok')$
+}
+fim

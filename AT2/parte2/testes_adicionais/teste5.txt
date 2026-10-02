@@ -1,0 +1,5 @@
+inicio
+inteiro valor @ 5$
+texto s$
+s = "aspas duplas"$
+fim

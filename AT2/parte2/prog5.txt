@@ -1,0 +1,7 @@
+inicio
+inteiro x$
+x = 10 % 3$
+se [! (x == 0)] faz {
+    mostre('Impar')$
+}
+fim

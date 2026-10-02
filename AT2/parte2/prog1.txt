@@ -1,0 +1,9 @@
+inicio
+inteiro a$
+inteiro b$
+inteiro soma$
+a = 10$
+b = 20$
+soma = a + b$
+mostre(soma)$
+fim

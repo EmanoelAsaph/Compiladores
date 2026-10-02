@@ -1,0 +1,6 @@
+lex.yy.c
+*.o
+a.out
+*.exe
+analisador
+minilang

@@ -1,0 +1,13 @@
+inicio
+real nota1$
+real nota2$
+real media$
+nota1 = 7,5$
+nota2 = 8,0$
+media = (nota1 + nota2) / 2,0$
+se [media >= 7,0] faz {
+    mostre('Aprovado')$
+} senao {
+    mostre('Reprovado')$
+}
+fim

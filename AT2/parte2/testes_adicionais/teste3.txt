@@ -1,0 +1,4 @@
+inicio
+booleano x$
+x = (5 <= 10) && (3 != 4) || (7 >= 2) == sim$
+fim
